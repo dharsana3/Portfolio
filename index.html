@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharsana K — Full-Stack Developer</title>
+<meta name="description" content="Dharsana K — Computer Science student and full-stack developer. Java, Spring Boot, React, MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #cfd3ea;
+    --bg-card: #ffffff;
+    --ink: #17181f;
+    --ink-dim: #4b4d57;
+    --ink-faint: #8a8c93;
+    --blue: #2454c7;
+    --blue-soft: #e8eefb;
+    --violet: #6c4fd9;
+    --violet-soft: #eeeafb;
+    --coral: #ff6551;
+    --coral-soft: #ffece9;
+    --amber: #e8960a;
+    --amber-soft: #fdf1dc;
+    --green: #159467;
+    --green-soft: #e2f5ee;
+    --border: #e6e3d4;
+    --maxw: 900px;
+    --shadow: 0 1px 2px rgba(23,24,31,0.04);
+    --shadow-lift: 0 20px 40px -14px rgba(23,24,31,0.22);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .serif{ font-family:'Fraunces', serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color: var(--blue); text-decoration:none; }
+  ::selection{ background: var(--coral); color:#fff; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
+
+  .wrap{ max-width: var(--maxw); margin:0 auto; padding: 0 28px; }
+
+  .underline-link{
+    position:relative; color: var(--ink); font-weight:600;
+    background-image: linear-gradient(var(--blue), var(--blue));
+    background-size: 0% 2px; background-repeat:no-repeat; background-position: 0 100%;
+    transition: background-size 0.25s ease, color 0.25s ease; padding-bottom:2px;
+  }
+  .underline-link:hover{ background-size: 100% 2px; color: var(--blue); }
+
+  /* NAV */
+  header.nav{
+    position: sticky; top:0; z-index:50;
+    background: rgba(154,161,207,0.92); backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(23,24,31,0.12);
+  }
+  .nav-inner{
+    max-width: var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .brand{ font-family:'Fraunces', serif; font-weight:700; font-size:1.2rem; color: var(--ink); white-space:nowrap; }
+  .brand .dot{ color: var(--coral); }
+  nav.links{ display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  nav.links a{
+    font-size:0.85rem; color: rgba(23,24,31,0.78); padding:7px 12px; border-radius:100px;
+    transition: background 0.2s, color 0.2s; white-space:nowrap;
+  }
+  nav.links a:hover{ background: rgba(23,24,31,0.1); color: var(--blue); }
+  .nav-resume{
+    background: linear-gradient(135deg, var(--blue), var(--violet)) !important; color:#fff !important; font-weight:600;
+    padding:8px 16px !important;
+  }
+  .nav-resume:hover{ filter: brightness(1.1); }
+
+
+  /* HERO */
+  .hero{ position:relative; padding: 88px 0 40px; overflow:hidden; }
+  .blob{ position:absolute; border-radius:50%; filter: blur(60px); opacity:0.55; z-index:0; }
+  .blob-1{ width:420px; height:420px; background: radial-gradient(circle, var(--blue-soft), transparent 70%); top:-160px; right:-120px; }
+  .blob-2{ width:340px; height:340px; background: radial-gradient(circle, var(--coral-soft), transparent 70%); top:120px; left:-140px; }
+
+  .hero-inner{ position:relative; z-index:1; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:5px 12px; border-radius:100px;
+    border:1px solid var(--border); color: var(--ink-dim); background: var(--bg-card);
+  }
+  .tag.blue{ color: var(--blue); border-color: rgba(36,84,199,0.3); background: var(--blue-soft); }
+
+  h1.hero-line{
+    font-family:'Fraunces', serif; font-weight:600; font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+    line-height:1.12; max-width:16ch;
+  }
+  h1.hero-line em{ font-style:italic; color: var(--blue); }
+  h1.hero-line .mark{ position:relative; white-space:nowrap; }
+
+  .hero-body{ margin-top:24px; color: var(--ink-dim); max-width:58ch; font-size:1.05rem; }
+  .hero-body + .hero-body{ margin-top:14px; }
+
+  .hero-actions{ display:flex; gap:12px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:0.92rem; padding:13px 24px;
+    border-radius:100px; display:inline-flex; align-items:center; gap:8px; transition: all 0.2s;
+  }
+  .btn-primary{ background: linear-gradient(135deg, var(--blue), var(--violet)); color:#fff; box-shadow: 0 8px 20px -8px rgba(36,84,199,0.55); }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 26px -8px rgba(36,84,199,0.65); }
+  .btn-ghost{ border:1.5px solid var(--border); color: var(--ink); }
+  .btn-ghost:hover{ border-color: var(--ink); background: var(--bg-card); transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section{ padding: 64px 0; }
+  .section-eyebrow{ font-family:'JetBrains Mono', monospace; font-size:0.78rem; color: var(--coral); font-weight:600; margin-bottom:8px; }
+  .section-title{ font-family:'Fraunces', serif; font-weight:600; font-size:1.9rem; margin-bottom:32px; }
+
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap:48px; }
+  .about p{ color: var(--ink-dim); margin-bottom:16px; max-width:58ch; }
+  .about strong{ color: var(--ink); font-weight:700; }
+  .stat-card{ background: var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:22px; box-shadow: var(--shadow); }
+  .stat-card + .stat-card{ margin-top:14px; }
+  .stat-num{ font-family:'Fraunces', serif; font-weight:700; font-size:1.7rem; color: var(--blue); }
+  .stat-label{ font-family:'JetBrains Mono', monospace; font-size:0.75rem; color: var(--ink-faint); margin-top:2px; }
+
+  /* SKILLS */
+  .skill-groups{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:22px; }
+  .skill-card{
+    background: var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px;
+    box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .skill-card h3{ font-family:'JetBrains Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:12px; }
+  .skill-card.blue h3{ color: var(--blue); }
+  .skill-card.violet h3{ color: var(--violet); }
+  .skill-card.coral h3{ color: var(--coral); }
+  .skill-card.amber h3{ color: var(--amber); }
+  .skill-card.green h3{ color: var(--green); }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{ font-size:0.85rem; padding:6px 12px; border-radius:100px; background: var(--bg); border:1px solid var(--border); color: var(--ink-dim); transition: all 0.15s; }
+  .skill-card:hover .chip{ border-color: transparent; }
+  .skill-card.blue:hover .chip{ background: var(--blue-soft); color: var(--blue); }
+  .skill-card.violet:hover .chip{ background: var(--violet-soft); color: var(--violet); }
+  .skill-card.coral:hover .chip{ background: var(--coral-soft); color: var(--coral); }
+  .skill-card.amber:hover .chip{ background: var(--amber-soft); color: var(--amber); }
+  .skill-card.green:hover .chip{ background: var(--green-soft); color: var(--green); }
+
+  /* PROJECTS */
+  .project-card{
+    background: var(--bg-card); border:1px solid var(--border); border-radius:16px;
+    margin-bottom:24px; overflow:hidden; box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease; position:relative;
+  }
+  .project-card:hover{ transform: translateY(-5px); box-shadow: var(--shadow-lift); }
+  .accent-bar{ height:5px; width:100%; }
+  .accent-bar.green{ background: linear-gradient(90deg, var(--green), #6fd6ae); }
+  .accent-bar.blue{ background: linear-gradient(90deg, var(--blue), var(--violet)); }
+  .accent-bar.violet{ background: linear-gradient(90deg, var(--violet), #b09bf0); }
+
+  .project-inner{ padding: 26px 28px 28px; }
+  .project-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .project-title{ font-family:'Fraunces', serif; font-weight:600; font-size:1.35rem; }
+  .status-pill{ font-family:'JetBrains Mono', monospace; font-size:0.72rem; font-weight:600; padding:5px 12px; border-radius:100px; white-space:nowrap; }
+  .status-pill.green{ background: var(--green-soft); color: var(--green); }
+  .status-pill.blue{ background: var(--blue-soft); color: var(--blue); }
+  .status-pill.violet{ background: var(--violet-soft); color: var(--violet); }
+
+  .project-dek{ color: var(--ink-dim); font-size:0.95rem; margin-top:6px; }
+  .project-desc{ color: var(--ink-dim); margin-top:16px; max-width:64ch; }
+  .project-stack{ margin-top:16px; display:flex; flex-wrap:wrap; gap:7px; }
+  .stack-chip{ font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:5px 11px; border-radius:100px; background: var(--bg); border:1px solid var(--border); color: var(--ink-dim); }
+
+  .project-links{ margin-top:18px; display:flex; gap:20px; }
+  .project-links a{
+    font-weight:600; font-size:0.9rem; color: var(--ink); display:inline-flex; align-items:center; gap:6px;
+  }
+  .project-links a .arrow{ transition: transform 0.2s; }
+  .project-links a:hover{ color: var(--blue); }
+  .project-links a:hover .arrow{ transform: translate(3px,-3px); }
+
+  /* EDUCATION */
+  .edu-item{
+    display:flex; gap:20px; padding:18px 0; border-bottom:1px solid var(--border);
+    transition: padding-left 0.2s;
+  }
+  .edu-item:hover{ padding-left:8px; }
+  .edu-date{ font-family:'JetBrains Mono', monospace; font-size:0.82rem; color: var(--blue); width:110px; flex-shrink:0; padding-top:2px; font-weight:600; }
+  .edu-title{ font-weight:700; font-size:1.02rem; }
+  .edu-sub{ color: var(--ink-dim); font-size:0.92rem; margin-top:2px; }
+
+  /* CONTACT */
+  .contact-section{
+    background: linear-gradient(135deg, var(--ink), #262838);
+    border-radius:24px; padding:56px 40px; color:#fff; position:relative; overflow:hidden;
+  }
+  .contact-section::before{
+    content:''; position:absolute; width:300px; height:300px; border-radius:50%;
+    background: radial-gradient(circle, rgba(108,79,217,0.35), transparent 70%);
+    top:-100px; right:-60px;
+  }
+  .contact-title{ font-family:'Fraunces', serif; font-weight:600; font-size: clamp(1.8rem,3.6vw,2.5rem); max-width:16ch; position:relative; }
+  .contact-sub{ color: rgba(255,255,255,0.7); margin-top:14px; max-width:50ch; position:relative; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; position:relative; }
+  .contact-links a{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:0.9rem; color:#fff;
+    background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+    padding:11px 20px; border-radius:100px; transition: all 0.2s;
+  }
+  .contact-links a:hover{ background: linear-gradient(135deg, var(--blue), var(--violet)); border-color: transparent; transform: translateY(-2px); }
+
+  footer{ padding: 34px 0 60px; }
+  .footer-inner{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; color: var(--ink-faint);
+  }
+
+  @media (max-width: 760px){
+    .nav-inner{ padding:14px 18px; flex-wrap:wrap; row-gap:8px; }
+    nav.links{ gap:2px; }
+    nav.links a{ font-size:0.78rem; padding:6px 9px; }
+    .nav-resume{ padding:7px 13px !important; }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact-section{ padding:40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Dharsana K</div>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="nav-resume">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="wrap hero-inner">
+      <div class="tag-row">
+        <span class="tag blue">● Open to work</span>
+        <span class="tag">Bannari Amman Institute of Technology</span>
+        <span class="tag">B.E. CSE · 2027</span>
+      </div>
+      <h1 class="hero-line">Backend developer focused on reliability and fault-tolerant systems.</h1>
+      <p class="hero-body">I'm a final-year Computer Science student interested in backend systems, especially how applications behave under real conditions, like a queue filling up, a job failing midway, or a service that needs to recover. That interest shows up directly in the projects below.</p>
+      <p class="hero-body">I'm currently completing an intensive full-stack development program, strengthening my skills across Spring Boot, React, and modern engineering practices, while actively seeking opportunities as an <strong style="color:var(--ink)">Associate Software Engineer</strong> or <strong style="color:var(--ink)">Full-Stack Developer</strong>.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">See my projects →</a>
+        <a href="mailto:dharsanadurai3@gmail.com" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-eyebrow reveal">WHO I AM</div>
+      <h2 class="section-title reveal">About</h2>
+      <div class="about-grid">
+        <div class="about reveal">
+          <p>I'm pursuing a <strong>Bachelor's degree in Computer Science and Engineering at Bannari Amman Institute of Technology</strong>, graduating in 2027. My core strength is Java development, built on a solid foundation in object-oriented programming, SOLID principles, and design patterns that I apply consistently in my project work.</p>
+          <p>Alongside coursework, I'm progressing through an intensive full-stack development program covering Spring, microservices, React, CI/CD, and Docker. My primary project through this program is a full-stack deadline tracking system, complemented by smaller Java projects I built specifically to strengthen my understanding of core concepts such as concurrency and dependency injection.</p>
+        </div>
+        <div class="reveal">
+          <div class="stat-card">
+            <div class="stat-num">8.12</div>
+            <div class="stat-label">CGPA · CSE, 2023–27</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Backend systems built solo</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2024</div>
+            <div class="stat-label">Ideathon participant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-eyebrow reveal">TOOLKIT</div>
+      <h2 class="section-title reveal">Skills</h2>
+      <div class="skill-groups">
+        <div class="skill-card blue reveal">
+          <h3>Languages</h3>
+          <div class="chip-row"><span class="chip">Java</span><span class="chip">C</span><span class="chip">SQL</span></div>
+        </div>
+        <div class="skill-card violet reveal">
+          <h3>Core CS</h3>
+          <div class="chip-row"><span class="chip">OOP &amp; SOLID</span><span class="chip">Design Patterns</span><span class="chip">Operating Systems</span><span class="chip">DBMS</span><span class="chip">DSA</span></div>
+        </div>
+        <div class="skill-card green reveal">
+          <h3>Backend</h3>
+          <div class="chip-row"><span class="chip">Spring Boot</span><span class="chip">Spring Data JPA</span><span class="chip">REST APIs</span><span class="chip">Concurrency</span></div>
+        </div>
+        <div class="skill-card amber reveal">
+          <h3>Frontend</h3>
+          <div class="chip-row"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+        </div>
+        <div class="skill-card coral reveal">
+          <h3>Data &amp; Tools</h3>
+          <div class="chip-row"><span class="chip">MySQL</span><span class="chip">Git &amp; GitHub</span><span class="chip">Docker</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-eyebrow reveal">SELECTED WORK</div>
+      <h2 class="section-title reveal">Projects</h2>
+
+      <article class="project-card reveal">
+        <div class="accent-bar green"></div>
+        <div class="project-inner">
+          <div class="project-top">
+            <div class="project-title">Smart Deadline Tracking System</div>
+            <span class="status-pill green">● deployed</span>
+          </div>
+          <div class="project-dek">A full-stack task tracker with automated reminders, built as my primary project during a full-stack development program.</div>
+          <p class="project-desc">The system handles standard task management, including priority, status, and due dates, but the core focus was background scheduling: one job scans for tasks due within 24 hours and sends email reminders, while another checks for overdue tasks every 60 seconds. It also includes a calendar view, a summary dashboard, and secure authentication using BCrypt password hashing.</p>
+          <div class="project-stack">
+            <span class="stack-chip">Java 21</span><span class="stack-chip">Spring Boot 3.5</span><span class="stack-chip">Spring Data JPA</span><span class="stack-chip">MySQL</span><span class="stack-chip">React 19</span><span class="stack-chip">Vite</span><span class="stack-chip">Docker</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/dharsana3/Smart-Deadline-Tracking-System" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+            <a href="https://smart-deadline-tracking-system.vercel.app" target="_blank" rel="noopener">Live demo <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="accent-bar blue"></div>
+        <div class="project-inner">
+          <div class="project-top">
+            <div class="project-title">Job Scheduler with Retry Logic</div>
+            <span class="status-pill blue">core java</span>
+          </div>
+          <div class="project-dek">Built to understand Java concurrency in depth, beyond the basics of <code>@Async</code>.</div>
+          <p class="project-desc">This project was built to strengthen my practical understanding of Java concurrency. Jobs submitted over REST are placed into a bounded queue and processed by a fixed worker pool, with a single dispatcher thread managing the handoff. Failed jobs are retried using exponential backoff through a <code>ScheduledExecutorService</code> rather than a blocking sleep, and jobs that continue to fail are moved to a dead-letter state. Thread-safe counters use <code>AtomicLong</code>, and job state is maintained in a <code>ConcurrentHashMap</code> to prevent inconsistent reads under concurrent access.</p>
+          <div class="project-stack">
+            <span class="stack-chip">ExecutorService</span><span class="stack-chip">BlockingQueue</span><span class="stack-chip">Spring Boot</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/dharsana3/Job_Scheduler" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="accent-bar violet"></div>
+        <div class="project-inner">
+          <div class="project-top">
+            <div class="project-title">Mini-Spring: A Dependency Injection Container</div>
+            <span class="status-pill violet">java</span>
+          </div>
+          <div class="project-dek">Built to find out what <code>@Autowired</code> is actually doing.</div>
+          <p class="project-desc">A lightweight IoC container that creates and wires objects using Java's Reflection API, modeled on the core mechanics behind Spring's own container. It was built to understand how dependency injection works beneath the annotations, not to replace Spring itself.</p>
+          <div class="project-stack">
+            <span class="stack-chip">Java</span><span class="stack-chip">Reflection API</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/dharsana3/Dependency_Injection" target="_blank" rel="noopener">Source <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-eyebrow reveal">BACKGROUND</div>
+      <h2 class="section-title reveal">Education</h2>
+      <div class="reveal">
+        <div class="edu-item">
+          <div class="edu-date">2023–2027</div>
+          <div>
+            <div class="edu-title">B.E. Computer Science &amp; Engineering</div>
+            <div class="edu-sub">Bannari Amman Institute of Technology, Sathyamangalam · CGPA 8.12</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-date">2021–2023</div>
+          <div>
+            <div class="edu-title">Higher Secondary Education</div>
+            <div class="edu-sub">K G Matriculation Higher Secondary School · 92%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-section reveal">
+        <div class="contact-title">Let's build something that holds up under load.</div>
+        <p class="contact-sub">I'm actively seeking opportunities as an Associate Software Engineer or Full-Stack Developer. Feel free to reach out directly. I check my email daily.</p>
+        <div class="contact-links">
+          <a href="mailto:dharsanadurai3@gmail.com">✉ Email</a>
+          <a href="tel:+917305714607">☎ +91 73057 14607</a>
+          <a href="https://github.com/dharsana3" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/dharsana-k-760712291/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/Dharsana_14/" target="_blank" rel="noopener">LeetCode ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Dharsana K, 2026</span>
+    <span>Designed and built independently.</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
